@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Rajput</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Golden Palette — extracted from the hero image */
+            --gold-deep:    #3d2600;      /* darkest amber shadow */
+            --gold-dark:    #6b3f00;      /* rich dark gold */
+            --gold-mid:     #c89b3c;      /* primary gold */
+            --gold-bright:  #f0c040;      /* molten highlight */
+            --gold-pale:    #fde68a;      /* soft warm cream */
+            --crimson:      #8b0000;      /* deep blood red accent */
+            --crimson-glow: #c0392b;      /* brighter red */
+            --ember:        #ff6b1a;      /* orange ember accent */
+            --bg-void:      #08060f;      /* near-black base */
+            --bg-dark:      #0d0a00;      /* very dark amber-black */
+            --bg-mid:       #130e02;      /* dark warm surface */
+            --bg-card:      rgba(20,12,0,0.75);
+            --text-body:    #e8d9b0;      /* warm parchment */
+            --text-dim:     #a89060;      /* muted gold text */
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-body);
+            font-family: 'EB Garamond', Georgia, serif;
+            overflow-x: hidden;
+        }
+
+        /* ─── SCROLLBAR ─────────────────────────────────────────── */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-void); }
+        ::-webkit-scrollbar-thumb { background: var(--gold-mid); border-radius: 3px; }
+
+        /* ─── NAVBAR ─────────────────────────────────────────────── */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 48px;
+            background: linear-gradient(
+                180deg,
+                rgba(8,4,0,0.97) 0%,
+                rgba(20,12,0,0.88) 100%
+            );
+            border-bottom: 1px solid rgba(200,155,60,0.25);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 40px rgba(200,155,60,0.12);
+        }
+
+        .nav-logo {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.5rem;
+            color: var(--gold-mid);
+            letter-spacing: 3px;
+            white-space: nowrap;
+            text-shadow: 0 0 12px rgba(200,155,60,0.6);
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .links a::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -6px;
+            transform: translateX(-50%);
+            width: 0%;
+            height: 1px;
+            background: linear-gradient(90deg, var(--crimson), var(--gold-mid), var(--crimson));
+            transition: width 0.35s ease;
+        }
+
+        .links a:hover,
+        .links a.active {
+            color: var(--gold-bright);
+            text-shadow: 0 0 8px rgba(240,192,64,0.5);
+        }
+
+        .links a:hover::after,
+        .links a.active::after { width: 100%; }
+
+        #backBtn {
+            padding: 7px 20px;
+            border: 1px solid var(--gold-mid);
+            background: transparent;
+            color: var(--gold-mid);
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        #backBtn:hover {
+            background: rgba(200,155,60,0.15);
+            color: var(--gold-bright);
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 16px rgba(200,155,60,0.35), inset 0 0 16px rgba(200,155,60,0.08);
+        }
+
+        #backBtn:active { transform: scale(0.96); }
+
+        /* ─── HERO ───────────────────────────────────────────────── */
+        .main {
+            margin-top: 80px;
+            height: 100vh;
+            background-image: url(assets/rajputHouse.png);
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .main::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(8,4,0,0.15) 0%,
+                rgba(8,4,0,0.05) 40%,
+                rgba(8,4,0,0.65) 80%,
+                rgba(8,4,0,1.0) 100%
+            );
+        }
+
+        .hero-scroll-hint {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: float 2.5s ease-in-out infinite;
+        }
+
+        .hero-scroll-hint span {
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: var(--gold-mid);
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .scroll-arrow {
+            width: 22px;
+            height: 22px;
+            border-right: 1px solid var(--gold-mid);
+            border-bottom: 1px solid var(--gold-mid);
+            transform: rotate(45deg);
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); opacity: 0.8; }
+            50% { transform: translateY(8px); opacity: 1; }
+        }
+
+        /* ─── DIVIDER ────────────────────────────────────────────── */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 20px 0;
+            background: var(--bg-dark);
+        }
+
+        .divider-line {
+            flex: 1;
+            max-width: 220px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+        }
+
+        .divider-gem {
+            width: 10px;
+            height: 10px;
+            background: var(--gold-mid);
+            transform: rotate(45deg);
+            box-shadow: 0 0 10px rgba(200,155,60,0.7);
+        }
+
+        /* ─── LEGACY ─────────────────────────────────────────────── */
+        .legacy {
+            padding: 100px 20px 110px;
+            background: linear-gradient(
+                to bottom,
+                var(--bg-dark) 0%,
+                #0f0900 50%,
+                #0b0c1a 100%
+            );
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .legacy::before {
+            content: "";
+            position: absolute;
+            top: -120px; left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(200,155,60,0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .section-heading {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2.6rem;
+            color: var(--gold-mid);
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+            text-shadow:
+                0 0 6px rgba(200,155,60,0.5),
+                0 0 20px rgba(139,0,0,0.4),
+                2px 2px 8px rgba(0,0,0,0.9);
+        }
+
+        .section-sub {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 6px;
+            color: var(--crimson-glow);
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            opacity: 0.85;
+        }
+
+        .legacy-content {
+            max-width: 780px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--text-body);
+            position: relative;
+            z-index: 1;
+        }
+
+        .legacy-content p {
+            margin-bottom: 22px;
+        }
+
+        .legacy-content p::first-letter {
+            font-size: 2.8rem;
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--gold-bright);
+            float: left;
+            line-height: 1;
+            margin-right: 6px;
+            margin-top: 4px;
+            text-shadow: 0 0 12px rgba(240,192,64,0.5);
+        }
+
+        .legacy-quote {
+            margin-top: 50px;
+            font-style: italic;
+            color: var(--gold-bright);
+            font-size: 1.55rem;
+            line-height: 1.6;
+            text-shadow: 0 0 14px rgba(200,155,60,0.5);
+            border-left: 3px solid var(--crimson);
+            padding: 10px 24px;
+            display: inline-block;
+            background: rgba(139,0,0,0.08);
+        }
+
+        /* ─── LEGENDS ─────────────────────────────────────────── */
+        .legends {
+            padding: 100px 20px 120px;
+            background: linear-gradient(
+                to bottom,
+                #0b0c1a 0%,
+                #0d0900 60%,
+                var(--bg-dark) 100%
+            );
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .legends::after {
+            content: "";
+            position: absolute;
+            bottom: -80px; left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139,0,0,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .legends-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .legend-card {
+            width: 270px;
+            padding: 32px 22px;
+            border-radius: 2px;
+            background: var(--bg-card);
+            border: 1px solid rgba(200,155,60,0.3);
+            backdrop-filter: blur(10px);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Corner ornament */
+        .legend-card::before,
+        .legend-card::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: var(--gold-mid);
+            border-style: solid;
+            opacity: 0.5;
+            transition: opacity 0.3s, width 0.3s, height 0.3s;
+        }
+
+        .legend-card::before {
+            top: 8px; left: 8px;
+            border-width: 1px 0 0 1px;
+        }
+
+        .legend-card::after {
+            bottom: 8px; right: 8px;
+            border-width: 0 1px 1px 0;
+        }
+
+        .legend-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold-mid);
+            box-shadow:
+                0 0 30px rgba(200,155,60,0.25),
+                0 0 60px rgba(139,0,0,0.15),
+                inset 0 0 30px rgba(200,155,60,0.04);
+        }
+
+        .legend-card:hover::before,
+        .legend-card:hover::after {
+            opacity: 1;
+            width: 20px;
+            height: 20px;
+        }
+
+        .card-emblem {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 16px;
+            border: 1px solid rgba(200,155,60,0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            background: radial-gradient(circle, rgba(200,155,60,0.15), transparent);
+        }
+
+        .legend-card h3 {
+            color: var(--gold-bright);
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px rgba(240,192,64,0.3);
+        }
+
+        .legend-card .title {
+            font-style: italic;
+            color: var(--crimson-glow);
+            margin-bottom: 14px;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .legend-card .desc {
+            font-size: 1rem;
+            font-weight:bold ;
+            color: var(--text-body);
+            line-height: 1.75;
+        }
+
+        /* ─── VALUES (bonus section) ─────────────────────────────── */
+        .values {
+            padding: 90px 20px;
+            background: linear-gradient(
+                135deg,
+                #0a0700 0%,
+                #0e0b01 40%,
+                #090c1a 100%
+            );
+            text-align: center;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            max-width: 900px;
+            margin: 50px auto 0;
+            gap: 2px;
+        }
+
+        .value-item {
+            padding: 36px 20px;
+            background: rgba(200,155,60,0.03);
+            border: 1px solid rgba(200,155,60,0.12);
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .value-item:hover {
+            background: rgba(200,155,60,0.07);
+            border-color: rgba(200,155,60,0.3);
+        }
+
+        .value-icon {
+            font-size: 2rem;
+            margin-bottom: 14px;
+            display: block;
+            filter: drop-shadow(0 0 6px rgba(200,155,60,0.5));
+        }
+
+        .value-item h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: var(--gold-mid);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .value-item p {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        /* ─── FOOTER ─────────────────────────────────────────────── */
+        .footer {
+            padding: 40px 48px;
+            background: var(--bg-void);
+            border-top: 1px solid rgba(200,155,60,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.9rem;
+            color: var(--gold-mid);
+            letter-spacing: 2px;
+        }
+
+        .footer p {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            font-style: italic;
+        }
+
+
+         /* ─── CHRONICLES ─────────────────────────────────────────── */
+        .chronicles {
+            padding: 100px 20px 120px;
+            background: linear-gradient(
+                to bottom,
+                #0a0700 0%,
+                #0c0e1a 60%,
+                #0d0a00 100%
+            );
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+ 
+        .chronicles::before {
+            content: "";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(200,155,60,0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+ 
+        .chronicles-timeline {
+            max-width: 780px;
+            margin: 50px auto 0;
+            position: relative;
+            z-index: 1;
+        }
+ 
+        /* vertical line */
+        .chronicles-timeline::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0; bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--gold-mid) 15%, var(--gold-mid) 85%, transparent);
+            transform: translateX(-50%);
+        }
+ 
+        .chronicle-entry {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+ 
+        .chronicle-entry:nth-child(odd) {
+            flex-direction: row;
+            text-align: right;
+        }
+ 
+        .chronicle-entry:nth-child(even) {
+            flex-direction: row-reverse;
+            text-align: left;
+        }
+ 
+        .chronicle-dot {
+            position: absolute;
+            left: 50%;
+            top: 8px;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 14px;
+            background: var(--gold-mid);
+            border: 2px solid var(--bg-void);
+            box-shadow: 0 0 12px rgba(200,155,60,0.8);
+            border-radius: 50%;
+            flex-shrink: 0;
+            z-index: 2;
+        }
+ 
+        .chronicle-body {
+            width: 60%;      
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 22px 26px;
+            background: var(--bg-card);
+            border: 1px solid rgba(200,155,60,0.2);
+            border-radius: 2px;
+            backdrop-filter: blur(8px);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+ 
+        .chronicle-body:hover {
+            border-color: rgba(200,155,60,0.5);
+            box-shadow: 0 0 20px rgba(200,155,60,0.12);
+        }
+ 
+        .chronicle-year {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            color: var(--crimson-glow);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+ 
+        .chronicle-body h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: var(--gold-bright);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+ 
+        .chronicle-body p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.75;
+        }
+ 
+        /* ─── JOIN ────────────────────────────────────────────────── */
+        .join {
+            padding: 100px 20px 120px;
+            background: linear-gradient(
+                to bottom,
+                #0d0a00 0%,
+                #080610 50%,
+                var(--bg-void) 100%
+            );
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+ 
+        .join::before {
+            content: "";
+            position: absolute;
+            bottom: -100px; left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(139,0,0,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+ 
+        .join-form {
+            max-width: 560px;
+            margin: 50px auto 0;
+            position: relative;
+            z-index: 1;
+        }
+ 
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+ 
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+ 
+        .form-group label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            color: var(--gold-mid);
+            text-transform: uppercase;
+        }
+ 
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: rgba(20,12,0,0.8);
+            border: 1px solid rgba(200,155,60,0.25);
+            border-radius: 2px;
+            padding: 12px 16px;
+            color: var(--text-body);
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            width: 100%;
+        }
+ 
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-dim);
+            opacity: 0.5;
+        }
+ 
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold-mid);
+            box-shadow: 0 0 12px rgba(200,155,60,0.2);
+        }
+ 
+        .form-group select option {
+            background: #1a1000;
+            color: var(--text-body);
+        }
+ 
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+ 
+        .oath-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 28px;
+            text-align: left;
+            cursor: pointer;
+        }
+ 
+        .oath-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--gold-mid);
+            margin-top: 3px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+ 
+        .oath-checkbox span {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            font-style: italic;
+            line-height: 1.6;
+        }
+ 
+        .oath-checkbox span strong {
+            color: var(--gold-mid);
+            font-style: normal;
+        }
+ 
+        .join-btn {
+            width: 100%;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, var(--crimson) 0%, #5a0000 50%, var(--crimson) 100%);
+            border: 1px solid var(--gold-mid);
+            color: var(--gold-bright);
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+ 
+        .join-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gold-dark), transparent, var(--gold-dark));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+ 
+        .join-btn:hover {
+            box-shadow: 0 0 24px rgba(200,155,60,0.4), 0 0 60px rgba(139,0,0,0.3);
+            transform: translateY(-2px);
+        }
+ 
+        .join-btn:hover::before { opacity: 0.25; }
+        .join-btn:active { transform: scale(0.98); }
+ 
+        .join-success {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+ 
+        .join-success .success-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            display: block;
+            filter: drop-shadow(0 0 12px rgba(200,155,60,0.7));
+        }
+ 
+        .join-success h3 {
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--gold-bright);
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+ 
+        .join-success p {
+            color: var(--text-dim);
+            font-style: italic;
+            font-size: 1.05rem;
+        }
+
+        /* ─── FADE-IN ANIMATION ──────────────────────────────────── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="nav">
+        <div class="nav-logo">⚔ House Rajput</div>
+        <div class="links">
+            <a href="#hero" class="active">Home</a>
+            <a href="#legacy">Legacy</a>
+            <a href="#legends">Legends</a>
+            <a href="#values">Values</a>
+            <a href="#chronicles">Chronicles</a>
+            <a href="#join">Join</a>
+            <button id="backBtn" onclick="goToPage('dashboard.html')">← Back</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div id="hero" class="main">
+        <div class="hero-scroll-hint">
+            <span>Scroll</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="ornament-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- LEGACY -->
+    <section id="legacy" class="legacy">
+        <div class="fade-in">
+            <p class="section-sub">Est. Age of Fire</p>
+            <h2 class="section-heading">The Legacy of House Rajput</h2>
+        </div>
+
+        <div class="legacy-content fade-in">
+            <p>
+                Forged in the fires of battle and bound by an unbreakable code of honor,
+                House Rajput stands as one of the most revered powers in the Realm.
+                Their name is not just spoken — it is remembered with respect and fear.
+            </p>
+
+            <p>
+                From ancient wars to modern conflicts, the warriors of Rajput have never
+                bowed before defeat. Their swords rise not for conquest alone, but for
+                pride, loyalty, and the protection of their legacy.
+            </p>
+
+            <p>
+                In a world where kingdoms rise and fall, House Rajput endures —
+                not by chance, but by courage, sacrifice, and an unwavering spirit.
+            </p>
+
+            <blockquote class="legacy-quote">
+                "Honor is Our Wealth. Courage is Our Strength."
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- DIVIDER -->
+    <div class="ornament-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- LEGENDS -->
+    <section id="legends" class="legends">
+        <div class="fade-in">
+            <p class="section-sub">Sons & Daughters of Glory</p>
+            <h2 class="section-heading">Legends of House Rajput</h2>
+        </div>
+
+        <div class="legends-container">
+
+            <div class="legend-card fade-in">
+                <div class="card-emblem">👑</div>
+                <h3>Maharana Pratap</h3>
+                <p class="title">The Unconquered King</p>
+                <p class="desc">
+                    A symbol of resistance and pride, Maharana Pratap never bowed
+                    before enemies and fought till his last breath for honor.
+                </p>
+            </div>
+
+            <div class="legend-card fade-in">
+                <div class="card-emblem">⚔️</div>
+                <h3>Rana Sanga</h3>
+                <p class="title">Warrior of a Hundred Battles</p>
+                <p class="desc">
+                    Known for his unmatched bravery, Rana Sanga led countless battles
+                    and stood fearless against powerful empires.
+                </p>
+            </div>
+
+            <div class="legend-card fade-in">
+                <div class="card-emblem">🔥</div>
+                <h3>Rani Padmini</h3>
+                <p class="title">The Queen of Honor</p>
+                <p class="desc">
+                    A symbol of dignity and sacrifice, her story lives on as a
+                    testament to Rajput pride and courage.
+                </p>
+            </div>
+
+            <div class="legend-card fade-in">
+                <div class="card-emblem">🏹</div>
+                <h3>Prithviraj Chauhan</h3>
+                <p class="title">The Archer King</p>
+                <p class="desc">
+                    Famous for his unmatched archery skills and fearless leadership,
+                    he remains a legendary warrior in Rajput history.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DIVIDER -->
+    <div class="ornament-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- VALUES -->
+    <section id="values" class="values">
+        <div class="fade-in">
+            <p class="section-sub">The Code We Live By</p>
+            <h2 class="section-heading">Our Values</h2>
+        </div>
+
+        <div class="values-grid fade-in">
+            <div class="value-item">
+                <span class="value-icon">🛡</span>
+                <h4>Honor</h4>
+                <p>Our word is our bond. We live and die by the code of truth.</p>
+            </div>
+            <div class="value-item">
+                <span class="value-icon">⚔</span>
+                <h4>Courage</h4>
+                <p>Fear is a shadow. We are the flame that banishes it.</p>
+            </div>
+            <div class="value-item">
+                <span class="value-icon">🔱</span>
+                <h4>Loyalty</h4>
+                <p>To our house, to our kin — unwavering and eternal.</p>
+            </div>
+            <div class="value-item">
+                <span class="value-icon">🌟</span>
+                <h4>Legacy</h4>
+                <p>We do not merely exist. We leave a mark that lasts ages.</p>
+            </div>
+        </div>
+    </section>
+
+     <div class="ornament-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+    </div>
+ 
+    <!-- CHRONICLES -->
+    <section id="chronicles" class="chronicles">
+        <div class="fade-in">
+            <p class="section-sub">Through the Ages</p>
+            <h2 class="section-heading">Chronicles</h2>
+        </div>
+ 
+        <div class="chronicles-timeline">
+ 
+            <div class="chronicle-entry fade-in">
+                <div class="chronicle-dot"></div>
+                <div class="chronicle-body">
+                    <p class="chronicle-year">Age of Founding · Year I</p>
+                    <h3>The First Banner Raised</h3>
+                    <p>In the shadow of the Aravalli mountains, the first warriors of House Rajput forged a pact of blood and fire — pledging their swords to a code that would outlast empires.</p>
+                </div>
+                <div ></div>
+            </div>
+ 
+            <div class="chronicle-entry fade-in">
+                <div class="chronicle-dot"></div>
+                
+                <div class="chronicle-body">
+                    <p class="chronicle-year">Age of Conquest · Year 47</p>
+                    <h3>The Battle of Khanwa</h3>
+                    <p>Rana Sanga led the Rajput confederacy against overwhelming odds. Though the battlefield was fierce, the house's unbreakable spirit became legend that day, sung across kingdoms for centuries.</p>
+                </div>
+            </div>
+ 
+            <div class="chronicle-entry fade-in">
+                <div class="chronicle-dot"></div>
+                <div class="chronicle-body">
+                    <p class="chronicle-year">Age of Endurance · Year 112</p>
+                    <h3>The Siege of Chittorgarh</h3>
+                    <p>Three sieges. Three times the enemy came. Three times House Rajput refused to fall. The fort of Chittor became a symbol — stone carved by sacrifice, held by honor.</p>
+                </div>
+                
+            </div>
+ 
+            <div class="chronicle-entry fade-in">
+                <div class="chronicle-dot"></div>
+                
+                <div class="chronicle-body">
+                    <p class="chronicle-year">Age of Legends · Year 189</p>
+                    <h3>Pratap's Last Stand at Haldighati</h3>
+                    <p>Outnumbered, outgunned — yet unconquered. Maharana Pratap and his faithful steed Chetak became immortal that day. The Rajput flame burned brighter in defeat than others do in victory.</p>
+                </div>
+            </div>
+ 
+            <div class="chronicle-entry fade-in">
+                <div class="chronicle-dot"></div>
+                <div class="chronicle-body">
+                    <p class="chronicle-year">Present Age · Now</p>
+                    <h3>The House Endures</h3>
+                    <p>Kingdoms have crumbled. Empires have turned to dust. House Rajput stands still — not as a relic, but as a living oath. The fire is passed to those worthy enough to carry it.</p>
+                </div>
+              
+            </div>
+ 
+        </div>
+    </section>
+ 
+    <!-- DIVIDER -->
+    <div class="ornament-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+    </div>
+ 
+    <!-- JOIN -->
+    <section id="join" class="join">
+        <div class="fade-in">
+            <p class="section-sub">Prove Your Worth</p>
+            <h2 class="section-heading">Join the House</h2>
+            <p style="max-width:520px;margin:0 auto;color:var(--text-dim);font-style:italic;font-size:1.05rem;line-height:1.8;">
+                The House does not recruit. It recognizes. If you carry the fire within you, step forward and declare yourself.
+            </p>
+        </div>
+ 
+        <div class="join-form fade-in">
+ 
+            <div class="form-row">
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" id="fname" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" id="lname" placeholder="Your clan name">
+                </div>
+            </div>
+ 
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="your@email.com">
+            </div>
+ 
+            <div class="form-group">
+                <label>Chosen Path</label>
+                <select id="path">
+                    <option value="" disabled selected>Select your role in the House</option>
+                    <option value="warrior">⚔ Warrior — The Blade of the House</option>
+                    <option value="strategist">🧠 Strategist — The Mind Behind the Throne</option>
+                    <option value="scout">🏹 Scout — Eyes Across the Realm</option>
+                    <option value="chronicler">📜 Chronicler — Keeper of Our Stories</option>
+                    <option value="guardian">🛡 Guardian — Protector of Our People</option>
+                </select>
+            </div>
+ 
+            <div class="form-group">
+                <label>Your Oath</label>
+                <textarea id="oath" placeholder="In your own words — why do you seek to join House Rajput? What do you bring to the fire?"></textarea>
+            </div>
+ 
+            <label class="oath-checkbox">
+                <input type="checkbox" id="pledge">
+                <span>I swear upon my <strong>honor</strong> that I will uphold the code of House Rajput — loyalty above all, courage in darkness, and truth even in defeat.</span>
+            </label>
+ 
+            <button class="join-btn" onclick="submitJoin()">⚔ Swear the Oath</button>
+ 
+            <div class="join-success" id="joinSuccess">
+                <span class="success-icon">🔥</span>
+                <h3>The House Welcomes You</h3>
+                <p>"Your name shall be written in fire. Welcome, warrior."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-logo">⚔ House Rajput</div>
+        <p>"Hear Me Roar — The flame that never dies."</p>
+    </footer>
+
+    <script>
+        function goToPage(page) { window.location.href = page; }
+
+        // Scroll-based fade-in
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id], div[id]');
+        const navLinks = document.querySelectorAll('.links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                if (window.scrollY >= section.offsetTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        function submitJoin(){
+
+            const fname = document.getElementById("fname").value.trim();
+            const lname = document.getElementById("lname").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const path = document.getElementById("path").value;
+            const oath = document.getElementById("oath").value.trim();
+            const pledge = document.getElementById("pledge").checked;
+
+            // ❌ VALIDATION
+            if(fname === "" || lname === "" || email === "" || path === "" || oath === ""){
+                alert("All fields must be filled!");
+                return;
+            }
+
+            // Email check (basic)
+            if(!email.includes("@") || !email.includes(".")){
+                alert("Enter a valid email!");
+                return;
+            }
+
+            if(!pledge){
+                alert("You must swear the oath!");
+                return;
+            }
+
+            // ✅ SUCCESS
+            const form = document.querySelector(".join-form");
+            const success = document.getElementById("joinSuccess");
+
+            form.style.display = "none";
+            success.style.display = "block";
+}
+    </script>
+
+</body>
+</html>

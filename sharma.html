@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Sharma</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* ❄️ Ice & Winter Palette */
+            --blue-dark:     #0a1428;      /* Deep midnight blue */
+            --blue-mid:      #1a2f52;      /* Steel blue */
+            --blue-light:    #2a5a8a;      /* Ice blue */
+            --cyan-dark:     #0d4a6b;      /* Dark cyan */
+            --cyan-mid:      #1a7a9d;      /* Cyan blue */
+            --cyan-bright:   #2bb5d9;      /* Bright cyan */
+            --ice-pale:      #d0e8f2;      /* Pale ice */
+            --white-frost:   #e8f4f8;      /* Frosty white */
+            --silver-dark:   #7a8fa3;      /* Dark silver */
+            --silver-mid:    #9db5cc;      /* Silver */
+            --silver-bright: #c5dbe8;      /* Bright silver */
+            --bg-void:       #050a15;      /* Base background */
+            --bg-dark:       #0d1a2e;      /* Dark surface */
+            --bg-card:       rgba(13,26,46,0.95);
+            --text-body:     #d0e8f2;      /* Pale ice text */
+            --text-dim:      #7a8fa3;      /* Muted silver text */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-body);
+            font-family: 'EB Garamond', Georgia, serif;
+            overflow-x: hidden;
+        }
+
+        /* ─── SCROLLBAR ─────────────────────────────────────────── */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-void);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--cyan-bright);
+            border-radius: 4px;
+        }
+
+        /* ─── NAVBAR ─────────────────────────────────────────────── */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 48px;
+            background: linear-gradient(
+                180deg,
+                rgba(5,10,21,0.98) 0%,
+                rgba(13,26,46,0.95) 100%
+            );
+            border-bottom: 2px solid rgba(43,181,217,0.25);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 40px rgba(43,181,217,0.15);
+        }
+
+        .nav-logo {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.5rem;
+            color: var(--silver-bright);
+            letter-spacing: 3px;
+            white-space: nowrap;
+            text-shadow: 0 0 16px rgba(43,181,217,0.8), 0 0 32px rgba(43,181,217,0.4);
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .links a::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -6px;
+            transform: translateX(-50%);
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cyan-mid), var(--silver-bright), var(--cyan-bright));
+            transition: width 0.35s ease;
+            box-shadow: 0 0 8px rgba(43,181,217,0.6);
+        }
+
+        .links a:hover,
+        .links a.active {
+            color: var(--cyan-bright);
+            text-shadow: 0 0 12px rgba(43,181,217,0.8);
+        }
+
+        .links a:hover::after,
+        .links a.active::after {
+            width: 100%;
+        }
+
+        #backBtn {
+            padding: 8px 20px;
+            border: 2px solid var(--cyan-mid);
+            background: transparent;
+            color: var(--silver-mid);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px rgba(43,181,217,0.3);
+        }
+
+        #backBtn:hover {
+            background: rgba(43,181,217,0.2);
+            color: var(--cyan-bright);
+            border-color: var(--cyan-bright);
+            box-shadow: 0 0 20px rgba(43,181,217,0.6), inset 0 0 16px rgba(43,181,217,0.2);
+            text-shadow: 0 0 12px rgba(43,181,217,0.8);
+        }
+
+        #backBtn:active {
+            transform: scale(0.96);
+        }
+
+        /* ─── HERO ───────────────────────────────────────────────── */
+        .main {
+            margin-top: 100px;
+            height: 100vh;
+            background-image: url('assets/sharmaHouse1.png');
+            background-size:cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .main::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(5,10,21,0.2) 0%,
+                rgba(5,10,21,0.1) 40%,
+                rgba(5,10,21,0.6) 80%,
+                rgba(5,10,21,1.0) 100%
+            );
+            box-shadow: inset 0 0 80px rgba(43,181,217,0.2);
+        }
+
+        .hero-scroll-hint {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: float 2.5s ease-in-out infinite;
+        }
+
+        .hero-scroll-hint span {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            color: var(--cyan-bright);
+            text-transform: uppercase;
+            opacity: 0.9;
+            text-shadow: 0 0 8px rgba(43,181,217,0.8);
+        }
+
+        .scroll-arrow {
+            width: 24px;
+            height: 24px;
+            border-right: 2px solid var(--cyan-mid);
+            border-bottom: 2px solid var(--cyan-mid);
+            transform: rotate(45deg);
+            opacity: 0.8;
+            box-shadow: 0 0 8px rgba(43,181,217,0.6);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(10px);
+                opacity: 1;
+            }
+        }
+
+        /* ─── DIVIDER ────────────────────────────────────────────── */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 32px 0;
+            background: linear-gradient(to bottom, var(--bg-void), rgba(43,181,217,0.1));
+        }
+
+        .divider-line {
+            flex: 1;
+            max-width: 220px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan-mid), transparent);
+            box-shadow: 0 0 12px rgba(43,181,217,0.5);
+        }
+
+        .divider-gem {
+            width: 14px;
+            height: 14px;
+            background: var(--cyan-mid);
+            transform: rotate(45deg);
+            box-shadow: 0 0 16px rgba(43,181,217,0.9), 0 0 32px rgba(43,181,217,0.5);
+        }
+
+        /* ─── LEGACY ─────────────────────────────────────────────── */
+        .legacy {
+            padding: 100px 40px 110px;
+            background: linear-gradient(
+                to bottom,
+                var(--bg-void) 0%,
+                #0a1428 50%,
+                #0d1a2e 100%
+            );
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .legacy::before {
+            content: "";
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(43,181,217,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .section-heading {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2.8rem;
+            color: var(--silver-bright);
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+            text-shadow:
+                0 0 8px rgba(43,181,217,0.7),
+                0 0 24px rgba(43,181,217,0.4),
+                2px 2px 8px rgba(0,0,0,0.95);
+        }
+
+        .section-sub {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 6px;
+            color: var(--cyan-bright);
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            opacity: 0.9;
+            text-shadow: 0 0 8px rgba(43,181,217,0.6);
+        }
+
+        .legacy-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--text-body);
+            position: relative;
+            z-index: 1;
+        }
+
+        .legacy-content p {
+            margin-bottom: 22px;
+        }
+
+        .legacy-content p::first-letter {
+            font-size: 2.8rem;
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--cyan-bright);
+            float: left;
+            line-height: 1;
+            margin-right: 6px;
+            margin-top: 4px;
+            text-shadow: 0 0 16px rgba(43,181,217,0.7);
+        }
+
+        .legacy-quote {
+            margin-top: 50px;
+            font-style: italic;
+            color: var(--cyan-bright);
+            font-size: 1.6rem;
+            line-height: 1.6;
+            text-shadow: 0 0 16px rgba(43,181,217,0.6);
+            border-left: 4px solid var(--cyan-mid);
+            padding: 16px 28px;
+            display: inline-block;
+            background: rgba(13,74,107,0.15);
+            box-shadow: inset 0 0 12px rgba(43,181,217,0.1);
+        }
+
+        /* ─── LEGENDS ─────────────────────────────────────────── */
+        .legends {
+            padding: 100px 40px 120px;
+            background: linear-gradient(
+                to bottom,
+                #0d1a2e 0%,
+                #0a1428 60%,
+                var(--bg-dark) 100%
+            );
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .legends::after {
+            content: "";
+            position: absolute;
+            bottom: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(43,181,217,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .legends-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .legend-card {
+            width: 300px;
+            padding: 40px 28px;
+            border-radius: 2px;
+            background: var(--bg-card);
+            border: 2px solid rgba(43,181,217,0.4);
+            backdrop-filter: blur(10px);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .legend-card::before,
+        .legend-card::after {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-color: var(--cyan-mid);
+            border-style: solid;
+            opacity: 0.5;
+            transition: opacity 0.3s, width 0.3s, height 0.3s;
+        }
+
+        .legend-card::before {
+            top: 10px;
+            left: 10px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .legend-card::after {
+            bottom: 10px;
+            right: 10px;
+            border-width: 0 2px 2px 0;
+        }
+
+        .legend-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--cyan-bright);
+            box-shadow:
+                0 0 30px rgba(43,181,217,0.4),
+                0 0 60px rgba(26,122,157,0.25),
+                inset 0 0 30px rgba(43,181,217,0.1);
+        }
+
+        .legend-card:hover::before,
+        .legend-card:hover::after {
+            opacity: 1;
+            width: 22px;
+            height: 22px;
+        }
+
+        .card-emblem {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 16px;
+            border: 2px solid rgba(43,181,217,0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            background: radial-gradient(circle, rgba(43,181,217,0.25), transparent);
+            box-shadow: 0 0 12px rgba(43,181,217,0.5);
+        }
+
+        .legend-card h3 {
+            color: var(--silver-bright);
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(43,181,217,0.5);
+        }
+
+        .legend-card .title {
+            font-style: italic;
+            color: var(--cyan-bright);
+            margin-bottom: 14px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .legend-card .desc {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-body);
+            line-height: 1.8;
+        }
+
+        /* ─── VALUES ─────────────────────────────────────────────── */
+        .values {
+            padding: 100px 40px;
+            background: linear-gradient(
+                135deg,
+                #050a15 0%,
+                #0a1428 40%,
+                #0d1a2e 100%
+            );
+            text-align: center;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            max-width: 1200px;
+            margin: 50px auto 0;
+            gap: 3px;
+        }
+
+        .value-item {
+            padding: 40px 24px;
+            background: rgba(43,181,217,0.06);
+            border: 2px solid rgba(43,181,217,0.2);
+            transition: background 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        .value-item:hover {
+            background: rgba(43,181,217,0.15);
+            border-color: rgba(43,181,217,0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(43,181,217,0.3);
+        }
+
+        .value-icon {
+            font-size: 2.4rem;
+            margin-bottom: 14px;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(43,181,217,0.6));
+        }
+
+        .value-item h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+            color: var(--cyan-bright);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(43,181,217,0.4);
+        }
+
+        .value-item p {
+            font-size: 1rem;
+            color: var(--text-dim);
+            line-height: 1.8;
+        }
+
+        /* ─── CHRONICLES ─────────────────────────────────────────── */
+        .chronicles {
+            padding: 100px 40px 120px;
+            background: linear-gradient(
+                to bottom,
+                #0d1a2e 0%,
+                #0a1428 60%,
+                #050a15 100%
+            );
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chronicles::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(43,181,217,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .chronicles-timeline {
+            max-width: 900px;
+            margin: 50px auto 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chronicles-timeline::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--cyan-mid) 15%, var(--cyan-mid) 85%, transparent);
+            transform: translateX(-50%);
+            box-shadow: 0 0 8px rgba(43,181,217,0.6);
+        }
+
+        .chronicle-entry {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .chronicle-entry:nth-child(odd) {
+            flex-direction: row;
+            text-align: right;
+        }
+
+        .chronicle-entry:nth-child(even) {
+            flex-direction: row-reverse;
+            text-align: left;
+        }
+
+        .chronicle-dot {
+            position: absolute;
+            left: 50%;
+            top: 8px;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--cyan-mid);
+            border: 3px solid var(--bg-void);
+            box-shadow: 0 0 16px rgba(43,181,217,0.9);
+            border-radius: 50%;
+            flex-shrink: 0;
+            z-index: 2;
+        }
+
+        .chronicle-body {
+            width: 60%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 28px 32px;
+            background: var(--bg-card);
+            border: 2px solid rgba(43,181,217,0.3);
+            border-radius: 2px;
+            backdrop-filter: blur(8px);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .chronicle-body:hover {
+            border-color: rgba(43,181,217,0.5);
+            box-shadow: 0 0 24px rgba(43,181,217,0.25);
+        }
+
+        .chronicle-year {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            color: var(--cyan-bright);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(43,181,217,0.5);
+        }
+
+        .chronicle-body h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: var(--silver-bright);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(43,181,217,0.4);
+        }
+
+        .chronicle-body p {
+            font-size: 1rem;
+            color: var(--text-dim);
+            line-height: 1.9;
+        }
+
+        /* ─── JOIN ────────────────────────────────────────────────── */
+        .join {
+            padding: 100px 40px 120px;
+            background: linear-gradient(
+                to bottom,
+                #0a1428 0%,
+                #080610 50%,
+                var(--bg-void) 100%
+            );
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .join::before {
+            content: "";
+            position: absolute;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(13,74,107,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .join-form {
+            max-width: 700px;
+            margin: 50px auto 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: var(--cyan-mid);
+            text-transform: uppercase;
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(43,181,217,0.3);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: rgba(10,20,40,0.95);
+            border: 2px solid rgba(43,181,217,0.35);
+            border-radius: 2px;
+            padding: 14px 18px;
+            color: var(--text-body);
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+            width: 100%;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-dim);
+            opacity: 0.6;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--cyan-mid);
+            box-shadow: 0 0 16px rgba(43,181,217,0.35);
+            background: rgba(10,20,40,0.98);
+        }
+
+        .form-group select option {
+            background: #0a1428;
+            color: var(--text-body);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .oath-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 30px;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .oath-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--cyan-mid);
+            margin-top: 2px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .oath-checkbox span {
+            font-size: 1rem;
+            color: var(--text-dim);
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .oath-checkbox span strong {
+            color: var(--cyan-bright);
+            font-style: normal;
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(43,181,217,0.4);
+        }
+
+        .join-btn {
+            width: 100%;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #0d4a6b 0%, #1a7a9d 50%, #0d4a6b 100%);
+            border: 2px solid var(--cyan-mid);
+            color: var(--ice-pale);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            box-shadow: 0 0 12px rgba(43,181,217,0.4);
+        }
+
+        .join-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--silver-dark), transparent, var(--silver-dark));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .join-btn:hover {
+            box-shadow: 0 0 30px rgba(43,181,217,0.6), 0 0 60px rgba(26,122,157,0.4);
+            transform: translateY(-2px);
+        }
+
+        .join-btn:hover::before {
+            opacity: 0.3;
+        }
+
+        .join-btn:active {
+            transform: scale(0.98);
+        }
+
+        .join-success {
+            display: none;
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .join-success .success-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+            filter: drop-shadow(0 0 16px rgba(43,181,217,0.8));
+        }
+
+        .join-success h3 {
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--cyan-bright);
+            font-size: 2rem;
+            margin-bottom: 16px;
+            text-shadow: 0 0 12px rgba(43,181,217,0.6);
+        }
+
+        .join-success p {
+            color: var(--text-dim);
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        /* ─── FOOTER ─────────────────────────────────────────────── */
+        .footer {
+            padding: 50px 60px;
+            background: linear-gradient(135deg, #050a15, #0d1a2e);
+            border-top: 2px solid rgba(43,181,217,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1rem;
+            color: var(--silver-bright);
+            letter-spacing: 2px;
+            text-shadow: 0 0 12px rgba(43,181,217,0.5);
+        }
+
+        .footer p {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            font-style: italic;
+        }
+
+        /* ─── FADE-IN ANIMATION ──────────────────────────────────── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="nav">
+        <div class="nav-logo">❄️ House Sharma</div>
+        <div class="links">
+            <a href="#hero" class="active">Home</a>
+            <a href="#legacy">Legacy</a>
+            <a href="#legends">Legends</a>
+            <a href="#values">Values</a>
+            <a href="#chronicles">Chronicles</a>
+            <a href="#join">Join</a>
+            <button id="backBtn" onclick="goToPage('dashboard.html')">← Back</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div id="hero" class="main">
+        <div class="hero-scroll-hint">
+            <span>Winter is Coming</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="ornament-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- LEGACY -->
+    <section id="legacy" class="legacy">
+        <div class="fade-in">
+            <p class="section-sub">The Wall Stands Eternal</p>
+            <h2 class="section-heading">The Legacy of House Sharma</h2>
+        </div>
+
+        <div class="legacy-content fade-in">
+            <p>
+                In the frozen North where the winds howl and ice bites deeper than any blade, House Sharma stands
+                as an unbreakable wall against the darkness. Their sigil is not just a banner—it is a warning carved
+                in ice and stone, declaring that no force, no matter how great, shall pass their watch.
+            </p>
+
+            <p>
+                The Sharmas are watchers. They are sentinels. Where others seek gold and glory, they seek to protect.
+                Their direwolves howl in the blizzard, their swords crack like thunder in frozen silence, and their
+                loyalty burns hotter than any fire in the frozen realm. Winter does not frighten them—they are Winter's voice.
+            </p>
+
+            <p>
+                Through ages of endless winter and trials that would break lesser houses, the Sharmas endure.
+                Not as conquerors, but as guardians. Not as tyrants, but as protectors. Their legacy is written
+                in the very ice that surrounds them—eternal, unbreakable, eternal as the North itself.
+            </p>
+
+            <blockquote class="legacy-quote">
+                "The Watch Remains. Winter Will Come. We Stand Ready."
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- DIVIDER -->
+    <div class="ornament-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- LEGENDS -->
+    <section id="legends" class="legends">
+        <div class="fade-in">
+            <p class="section-sub">Guardians of the North</p>
+            <h2 class="section-heading">Legends of House Sharma</h2>
+        </div>
+
+        <div class="legends-container">
+
+            <div class="legend-card fade-in">
+                <div class="card-emblem">🐺</div>
+                <h3>Mudit Sharma</h3>
+                <p class="title">Founder of the Realm</p>
+                <p class="desc">
+                    The first to answer the call of duty, Mudit Sharma built the foundations of vigilance and watch.
+                    His legacy echoes through every cold stone and frozen wall.
+                </p>
+            </div>
+
+            <div class="legend-card fade-in">
+                <div class="card-emblem">❄️</div>
+                <h3>Vikram Sharma</h3>
+                <p class="title">The Frost King</p>
+                <p class="desc">
+                    His name is spoken in reverent whispers. Vikram ruled when the winter grew darkest, and through his
+                    wisdom, the realm found warmth even in the coldest nights.
+                </p>
+            </div>
+
+            <div class="legend-card fade-in">
+                <div class="card-emblem">⚔️</div>
+                <h3>Rajendra Sharma</h3>
+                <p class="title">The Guardian Warrior</p>
+                <p class="desc">
+                    With his direwolf at his side, Rajendra stood against impossible darkness. His sword sang frozen songs
+                    of protection, and none who threatened his people lived to tell of it.
+                </p>
+            </div>
+
+            <div class="legend-card fade-in">
+                <div class="card-emblem">🏛️</div>
+                <h3>Priya Sharma</h3>
+                <p class="title">The Ice Sage</p>
+                <p class="desc">
+                    A woman of wisdom who could read the frozen winds. Priya guided her house through impossible trials,
+                    her counsel as valuable as the strongest steel.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DIVIDER -->
+    <div class="ornament-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- VALUES -->
+    <section id="values" class="values">
+        <div class="fade-in">
+            <p class="section-sub">The Watchers' Code</p>
+            <h2 class="section-heading">Our Values</h2>
+        </div>
+
+        <div class="values-grid fade-in">
+            <div class="value-item">
+                <span class="value-icon">🛡️</span>
+                <h4>Vigilance</h4>
+                <p>We watch when others sleep. Our eyes never close. Duty is our eternal flame.</p>
+            </div>
+            <div class="value-item">
+                <span class="value-icon">❄️</span>
+                <h4>Endurance</h4>
+                <p>The cold does not break us. We are ice forged in fire, eternal and unbreakable.</p>
+            </div>
+            <div class="value-item">
+                <span class="value-icon">🐺</span>
+                <h4>Loyalty</h4>
+                <p>Like the direwolf to its pack, we stand by our own. Our bond is eternal and true.</p>
+            </div>
+            <div class="value-item">
+                <span class="value-icon">⚔️</span>
+                <h4>Protection</h4>
+                <p>We do not seek conquest. We stand as shields, protecting all those who seek refuge.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIVIDER -->
+    <div class="ornament-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- CHRONICLES -->
+    <section id="chronicles" class="chronicles">
+        <div class="fade-in">
+            <p class="section-sub">Tales Frozen in Time</p>
+            <h2 class="section-heading">Chronicles of House Sharma</h2>
+        </div>
+
+        <div class="chronicles-timeline">
+
+            <div class="chronicle-entry fade-in">
+                <div class="chronicle-dot"></div>
+                <div class="chronicle-body">
+                    <p class="chronicle-year">Age of Awakening · Year I</p>
+                    <h3>The First Watch</h3>
+                    <p>Mudit Sharma answered the ancient call and became the first guardian of the realm. As the snows fell and the winds howled, the watch began—eternal and unending.</p>
+                </div>
+            </div>
+
+            <div class="chronicle-entry fade-in">
+                <div class="chronicle-dot"></div>
+                <div class="chronicle-body">
+                    <p class="chronicle-year">Age of Ice · Year 47</p>
+                    <h3>The Frost Treaty</h3>
+                    <p>When darkness threatened to consume all, House Sharma made a pact with the forces of winter itself. They became one with the ice, stronger than stone, colder than death.</p>
+                </div>
+            </div>
+
+            <div class="chronicle-entry fade-in">
+                <div class="chronicle-dot"></div>
+                <div class="chronicle-body">
+                    <p class="chronicle-year">Age of Vigil · Year 112</p>
+                    <h3>The Wall is Built</h3>
+                    <p>Stone by stone, ice by ice, House Sharma constructed barriers that would hold back any darkness. The walls grew higher, the watch grew stronger, and the realm grew safe.</p>
+                </div>
+            </div>
+
+            <div class="chronicle-entry fade-in">
+                <div class="chronicle-dot"></div>
+                <div class="chronicle-body">
+                    <p class="chronicle-year">Age of Trials · Year 189</p>
+                    <h3>The Darkness at the Gate</h3>
+                    <p>When the darkness came with force unimaginable, House Sharma did not yield. Through endless nights and frozen battles, they held the line, becoming living legend.</p>
+                </div>
+            </div>
+
+            <div class="chronicle-entry fade-in">
+                <div class="chronicle-dot"></div>
+                <div class="chronicle-body">
+                    <p class="chronicle-year">Eternal Age · Now</p>
+                    <h3>The Eternal Watch</h3>
+                    <p>Centuries have passed. Empires have risen and fallen. Yet House Sharma stands at their post, eyes forward, swords ready. The watch continues. Winter always comes. We are ready.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DIVIDER -->
+    <div class="ornament-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- JOIN -->
+    <section id="join" class="join">
+        <div class="fade-in">
+            <p class="section-sub">Answer the Call</p>
+            <h2 class="section-heading">Join the Watch</h2>
+            <p style="max-width:620px;margin:0 auto;color:var(--text-dim);font-style:italic;font-size:1.1rem;line-height:1.9;">
+                House Sharma does not recruit. It calls. If duty stirs in your heart, if you have the strength to face
+                eternal winter—step forward and take your place at the wall. The watch awaits.
+            </p>
+        </div>
+
+        <div class="join-form fade-in">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" id="fname" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" id="lname" placeholder="Your house name">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="your@email.com">
+            </div>
+
+            <div class="form-group">
+                <label>Your Calling</label>
+                <select id="path">
+                    <option value="" disabled selected>Select your role in the watch</option>
+                    <option value="ranger">🐺 Ranger — Swift Eyes of the North</option>
+                    <option value="warrior">⚔️ Warrior — Blade of the Wall</option>
+                    <option value="sage">❄️ Sage — Reader of Frozen Winds</option>
+                    <option value="guardian">🛡️ Guardian — Sentinel of the Gate</option>
+                    <option value="commander">👑 Commander — Leader of the Watch</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Your Oath</label>
+                <textarea id="oath" placeholder="Speak your truth — why do you seek to join House Sharma? What duty calls to your soul?"></textarea>
+            </div>
+
+            <label class="oath-checkbox">
+                <input type="checkbox" id="pledge">
+                <span>I swear to uphold the watch of House Sharma — eternal <strong>vigilance</strong>, unbreakable <strong>endurance</strong>, absolute <strong>loyalty</strong>, and fierce <strong>protection</strong> of all who seek refuge.</span>
+            </label>
+
+            <button class="join-btn" onclick="submitJoin()">❄️ Take Your Position</button>
+
+            <div class="join-success" id="joinSuccess">
+                <span class="success-icon">🏛️</span>
+                <h3>Welcome to the Watch</h3>
+                <p>"Your name is carved in ice. Your watch begins now. Winter is coming. We stand ready."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-logo">❄️ House Sharma</div>
+        <p>"The Watch Remains. The Wall Stands. Winter is Coming. We Are Ready."</p>
+    </footer>
+
+    <script>
+        function goToPage(page) {
+            window.location.href = page;
+        }
+
+        // Scroll-based fade-in
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id], div[id]');
+        const navLinks = document.querySelectorAll('.links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                if (window.scrollY >= section.offsetTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        function submitJoin() {
+            const fname = document.getElementById("fname").value.trim();
+            const lname = document.getElementById("lname").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const path = document.getElementById("path").value;
+            const oath = document.getElementById("oath").value.trim();
+            const pledge = document.getElementById("pledge").checked;
+
+            // ❌ VALIDATION
+            if (fname === "" || lname === "" || email === "" || path === "" || oath === "") {
+                alert("All fields must be filled!");
+                return;
+            }
+
+            // Email validation
+            if (!email.includes("@") || !email.includes(".")) {
+                alert("Enter a valid email!");
+                return;
+            }
+
+            if (!pledge) {
+                alert("You must swear the oath!");
+                return;
+            }
+
+            // ✅ SUCCESS
+            const form = document.querySelector(".join-form");
+            const success = document.getElementById("joinSuccess");
+
+            form.style.display = "none";
+            success.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>

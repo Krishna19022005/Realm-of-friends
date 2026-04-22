@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="main">
+        <img src="assets/SignUp.png" alt="signup page" id="bg-img">
+
+        <div id="sHeading">
+            <h2>A Kingdom welcomes only its true allies.</h2>
+        </div>
+
+        <div id="signLogin">
+            <button onclick="goToPage('signUp.html')" id="btn1">Sign Up</button>
+            <button onclick="goToPage('login.html')" id="btn2">Login</button>
+        </div>
+
+        <div id="signUpForm">
+          
+            <form id="signupForm" action="" autocomplete="off">
+            
+                <div>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Name" required>
+                </div>
+
+                <div>
+                    <label for="userName">UserName:</label>
+                    <input type="email" id="userName" name="userName" placeholder="Email" required>
+                </div>
+
+                <div>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" placeholder="Password" required>
+                </div>
+
+                <div>
+                    <label for="confirmPass">Confirm Password:</label>
+                    <input type="password" id="confirmPass" name="confirmPass" placeholder="Confirm Password" required>
+                </div>
+            </form>
+        </div>
+
+        <button onclick="clickHandler()" id="joinRealm">Enter The Realm</button>
+    </div>
+
+    <script>
+        function goToPage(page){
+            window.location.href = page;
+        }
+
+        const currentPage = window.location.pathname.split("/").pop();
+
+        const signUpBtn = document.getElementById("btn1");
+        const loginBtn = document.getElementById("btn2");
+
+        if(currentPage=="signUp.html"){
+            signUpBtn.classList.add("active");
+        }
+        else if(currentPage == "login.html"){
+            loginBtn.classList.add("active");
+        }
+
+        signUpBtn.addEventListener("click", () => {
+            window.location.href = "signUp.html";
+        });
+
+        loginBtn.addEventListener("click", () => {
+            window.location.href = "login.html";
+        });
+
+        function clickHandler(){
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("userName").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const confirmPass = document.getElementById("confirmPass").value.trim();
+
+            if(name === "" || email === "" || password === "" || confirmPass === ""){
+                alert("Please fill all fields!");
+                return;
+            }
+
+            if(password.length < 6){
+                alert("Password must be at least 6 characters!");
+                return;
+            }
+
+            if(password !== confirmPass){
+                alert("Passwords do not match!");
+                return;
+            }
+
+            alert("Signup Successful!");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

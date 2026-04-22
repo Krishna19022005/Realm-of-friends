@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Chauhan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* 🔥 Fire & Dragon Palette */
+            --black-deep:    #0a0a0a;      /* Pure black void */
+            --black-dark:    #1a1a1a;      /* Dark charcoal */
+            --black-mid:     #2a2a2a;      /* Mid charcoal */
+            --orange-dark:   #cc4400;      /* Deep ember orange */
+            --orange-mid:    #ff6b35;      /* Molten orange */
+            --orange-bright: #ff8c42;      /* Bright flame */
+            --red-deep:      #8b0000;      /* Blood red */
+            --red-glow:      #cc2200;      /* Glowing red */
+            --gold-dark:     #9d7c47;      /* Dark bronze */
+            --gold-mid:      #d4a574;      /* Dragon gold */
+            --gold-bright:   #e8b85d;      /* Molten gold */
+            --gold-pale:     #f5e6d3;      /* Pale cream */
+            --bg-void:       #0d0d0d;      /* Base background */
+            --bg-dark:       #1a1410;      /* Dark warm surface */
+            --bg-card:       rgba(26,20,16,0.9);
+            --text-body:     #e8d9b0;      /* Warm parchment */
+            --text-dim:      #a89060;      /* Muted gold text */
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-body);
+            font-family: 'EB Garamond', Georgia, serif;
+            overflow-x: hidden;
+        }
+
+        /* ─── SCROLLBAR ─────────────────────────────────────────── */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-void); }
+        ::-webkit-scrollbar-thumb { background: var(--orange-mid); border-radius: 4px; }
+
+        /* ─── NAVBAR ─────────────────────────────────────────────── */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 48px;
+            background: linear-gradient(
+                180deg,
+                rgba(10,10,10,0.98) 0%,
+                rgba(26,20,16,0.95) 100%
+            );
+            border-bottom: 2px solid rgba(255,107,53,0.3);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 40px rgba(255,107,53,0.2);
+        }
+
+        .nav-logo {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.5rem;
+            color: var(--gold-mid);
+            letter-spacing: 3px;
+            white-space: nowrap;
+            text-shadow: 0 0 16px rgba(255,107,53,0.8), 0 0 32px rgba(255,107,53,0.4);
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .links a::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -6px;
+            transform: translateX(-50%);
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--orange-mid), var(--gold-mid), var(--red-glow));
+            transition: width 0.35s ease;
+            box-shadow: 0 0 8px rgba(255,107,53,0.6);
+        }
+
+        .links a:hover,
+        .links a.active {
+            color: var(--orange-bright);
+            text-shadow: 0 0 12px rgba(255,107,53,0.8);
+        }
+
+        .links a:hover::after,
+        .links a.active::after { 
+            width: 100%; 
+        }
+
+        #backBtn {
+            padding: 8px 20px;
+            border: 2px solid var(--orange-mid);
+            background: transparent;
+            color: var(--gold-mid);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 8px rgba(255,107,53,0.3);
+        }
+
+        #backBtn:hover {
+            background: rgba(255,107,53,0.2);
+            color: var(--orange-bright);
+            border-color: var(--orange-bright);
+            box-shadow: 0 0 20px rgba(255,107,53,0.6), inset 0 0 16px rgba(255,107,53,0.2);
+            text-shadow: 0 0 12px rgba(255,107,53,0.8);
+        }
+
+        #backBtn:active { transform: scale(0.96); }
+
+        /* ─── HERO ───────────────────────────────────────────────── */
+        .main {
+            margin-top: 80px;
+            height: 100vh;
+            background-image: url('assets/chauhanHouse.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .main::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(10,10,10,0.2) 0%,
+                rgba(10,10,10,0.1) 40%,
+                rgba(10,10,10,0.6) 80%,
+                rgba(10,10,10,1.0) 100%
+            );
+            box-shadow: inset 0 0 80px rgba(255,107,53,0.2);
+        }
+
+        .hero-scroll-hint {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: float 2.5s ease-in-out infinite;
+        }
+
+        .hero-scroll-hint span {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            color: var(--orange-bright);
+            text-transform: uppercase;
+            opacity: 0.9;
+            text-shadow: 0 0 8px rgba(255,107,53,0.8);
+        }
+
+        .scroll-arrow {
+            width: 24px;
+            height: 24px;
+            border-right: 2px solid var(--orange-mid);
+            border-bottom: 2px solid var(--orange-mid);
+            transform: rotate(45deg);
+            opacity: 0.8;
+            box-shadow: 0 0 8px rgba(255,107,53,0.6);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); opacity: 0.8; }
+            50% { transform: translateY(10px); opacity: 1; }
+        }
+
+        /* ─── DIVIDER ────────────────────────────────────────────── */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 32px 0;
+            background: linear-gradient(to bottom, var(--bg-void), rgba(255,107,53,0.1));
+        }
+
+        .divider-line {
+            flex: 1;
+            max-width: 220px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--orange-mid), transparent);
+            box-shadow: 0 0 12px rgba(255,107,53,0.5);
+        }
+
+        .divider-gem {
+            width: 14px;
+            height: 14px;
+            background: var(--orange-mid);
+            transform: rotate(45deg);
+            box-shadow: 0 0 16px rgba(255,107,53,0.9), 0 0 32px rgba(255,107,53,0.5);
+        }
+
+        /* ─── LEGACY ─────────────────────────────────────────────── */
+        .legacy {
+            padding: 100px 20px 110px;
+            background: linear-gradient(
+                to bottom,
+                var(--bg-void) 0%,
+                #0f0900 50%,
+                #1a1410 100%
+            );
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .legacy::before {
+            content: "";
+            position: absolute;
+            top: -120px; left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255,107,53,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .section-heading {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2.8rem;
+            color: var(--gold-mid);
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+            text-shadow:
+                0 0 8px rgba(255,107,53,0.7),
+                0 0 24px rgba(255,107,53,0.4),
+                2px 2px 8px rgba(0,0,0,0.95);
+        }
+
+        .section-sub {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 6px;
+            color: var(--orange-bright);
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            opacity: 0.9;
+            text-shadow: 0 0 8px rgba(255,107,53,0.6);
+        }
+
+        .legacy-content {
+            max-width: 780px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--text-body);
+            position: relative;
+            z-index: 1;
+        }
+
+        .legacy-content p {
+            margin-bottom: 22px;
+        }
+
+        .legacy-content p::first-letter {
+            font-size: 2.8rem;
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--orange-bright);
+            float: left;
+            line-height: 1;
+            margin-right: 6px;
+            margin-top: 4px;
+            text-shadow: 0 0 16px rgba(255,107,53,0.7);
+        }
+
+        .legacy-quote {
+            margin-top: 50px;
+            font-style: italic;
+            color: var(--orange-bright);
+            font-size: 1.6rem;
+            line-height: 1.6;
+            text-shadow: 0 0 16px rgba(255,107,53,0.6);
+            border-left: 4px solid var(--orange-mid);
+            padding: 16px 28px;
+            display: inline-block;
+            background: rgba(139,0,0,0.15);
+            box-shadow: inset 0 0 12px rgba(255,107,53,0.1);
+        }
+
+        /* ─── LEGENDS ─────────────────────────────────────────── */
+        .legends {
+            padding: 100px 20px 120px;
+            background: linear-gradient(
+                to bottom,
+                #1a1410 0%,
+                #0f0900 60%,
+                var(--bg-dark) 100%
+            );
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .legends::after {
+            content: "";
+            position: absolute;
+            bottom: -80px; left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,107,53,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .legends-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .legend-card {
+            width: 280px;
+            padding: 32px 24px;
+            border-radius: 2px;
+            background: var(--bg-card);
+            border: 2px solid rgba(255,107,53,0.4);
+            backdrop-filter: blur(10px);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .legend-card::before,
+        .legend-card::after {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-color: var(--orange-mid);
+            border-style: solid;
+            opacity: 0.5;
+            transition: opacity 0.3s, width 0.3s, height 0.3s;
+        }
+
+        .legend-card::before {
+            top: 10px; left: 10px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .legend-card::after {
+            bottom: 10px; right: 10px;
+            border-width: 0 2px 2px 0;
+        }
+
+        .legend-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--orange-bright);
+            box-shadow:
+                0 0 30px rgba(255,107,53,0.4),
+                0 0 60px rgba(139,0,0,0.25),
+                inset 0 0 30px rgba(255,107,53,0.1);
+        }
+
+        .legend-card:hover::before,
+        .legend-card:hover::after {
+            opacity: 1;
+            width: 22px;
+            height: 22px;
+        }
+
+        .card-emblem {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 16px;
+            border: 2px solid rgba(255,107,53,0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            background: radial-gradient(circle, rgba(255,107,53,0.25), transparent);
+            box-shadow: 0 0 12px rgba(255,107,53,0.5);
+        }
+
+        .legend-card h3 {
+            color: var(--gold-bright);
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255,107,53,0.5);
+        }
+
+        .legend-card .title {
+            font-style: italic;
+            color: var(--orange-bright);
+            margin-bottom: 14px;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .legend-card .desc {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-body);
+            line-height: 1.75;
+        }
+
+        /* ─── VALUES ─────────────────────────────────────────────── */
+        .values {
+            padding: 90px 20px;
+            background: linear-gradient(
+                135deg,
+                #0a0a0a 0%,
+                #0f0900 40%,
+                #1a1410 100%
+            );
+            text-align: center;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            max-width: 900px;
+            margin: 50px auto 0;
+            gap: 3px;
+        }
+
+        .value-item {
+            padding: 40px 24px;
+            background: rgba(255,107,53,0.06);
+            border: 2px solid rgba(255,107,53,0.2);
+            transition: background 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        .value-item:hover {
+            background: rgba(255,107,53,0.15);
+            border-color: rgba(255,107,53,0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(255,107,53,0.3);
+        }
+
+        .value-icon {
+            font-size: 2.4rem;
+            margin-bottom: 14px;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(255,107,53,0.6));
+        }
+
+        .value-item h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            color: var(--orange-bright);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(255,107,53,0.4);
+        }
+
+        .value-item p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        /* ─── CHRONICLES ─────────────────────────────────────────── */
+        .chronicles {
+            padding: 100px 20px 120px;
+            background: linear-gradient(
+                to bottom,
+                #1a1410 0%,
+                #0f0900 60%,
+                #0a0a0a 100%
+            );
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chronicles::before {
+            content: "";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255,107,53,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .chronicles-timeline {
+            max-width: 780px;
+            margin: 50px auto 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chronicles-timeline::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--orange-mid) 15%, var(--orange-mid) 85%, transparent);
+            transform: translateX(-50%);
+            box-shadow: 0 0 8px rgba(255,107,53,0.6);
+        }
+
+        .chronicle-entry {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .chronicle-entry:nth-child(odd) {
+            flex-direction: row;
+            text-align: right;
+        }
+
+        .chronicle-entry:nth-child(even) {
+            flex-direction: row-reverse;
+            text-align: left;
+        }
+
+        .chronicle-dot {
+            position: absolute;
+            left: 50%;
+            top: 8px;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--orange-mid);
+            border: 3px solid var(--bg-void);
+            box-shadow: 0 0 16px rgba(255,107,53,0.9);
+            border-radius: 50%;
+            flex-shrink: 0;
+            z-index: 2;
+        }
+
+        .chronicle-body {
+            width: 60%;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 24px 28px;
+            background: var(--bg-card);
+            border: 2px solid rgba(255,107,53,0.3);
+            border-radius: 2px;
+            backdrop-filter: blur(8px);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .chronicle-body:hover {
+            border-color: rgba(255,107,53,0.5);
+            box-shadow: 0 0 24px rgba(255,107,53,0.25);
+        }
+
+        .chronicle-year {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            color: var(--orange-bright);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(255,107,53,0.5);
+        }
+
+        .chronicle-body h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            color: var(--gold-bright);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(255,107,53,0.4);
+        }
+
+        .chronicle-body p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.8;
+        }
+
+        /* ─── JOIN ────────────────────────────────────────────────── */
+        .join {
+            padding: 100px 20px 120px;
+            background: linear-gradient(
+                to bottom,
+                #0a0a0a 0%,
+                #080610 50%,
+                var(--bg-void) 100%
+            );
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .join::before {
+            content: "";
+            position: absolute;
+            bottom: -100px; left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(139,0,0,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .join-form {
+            max-width: 560px;
+            margin: 50px auto 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .form-group label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            color: var(--orange-mid);
+            text-transform: uppercase;
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(255,107,53,0.3);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: rgba(20,12,0,0.9);
+            border: 2px solid rgba(255,107,53,0.35);
+            border-radius: 2px;
+            padding: 13px 16px;
+            color: var(--text-body);
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+            width: 100%;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-dim);
+            opacity: 0.6;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--orange-mid);
+            box-shadow: 0 0 16px rgba(255,107,53,0.35);
+            background: rgba(20,12,0,0.95);
+        }
+
+        .form-group select option {
+            background: #1a1000;
+            color: var(--text-body);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .oath-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 28px;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .oath-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--orange-mid);
+            margin-top: 2px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .oath-checkbox span {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        .oath-checkbox span strong {
+            color: var(--orange-bright);
+            font-style: normal;
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(255,107,53,0.4);
+        }
+
+        .join-btn {
+            width: 100%;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #cc4400 0%, #ff6b35 50%, #cc4400 100%);
+            border: 2px solid var(--gold-mid);
+            color: var(--gold-bright);
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            box-shadow: 0 0 12px rgba(255,107,53,0.4);
+        }
+
+        .join-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--gold-dark), transparent, var(--gold-dark));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .join-btn:hover {
+            box-shadow: 0 0 30px rgba(255,107,53,0.6), 0 0 60px rgba(139,0,0,0.4);
+            transform: translateY(-2px);
+        }
+
+        .join-btn:hover::before { opacity: 0.3; }
+        .join-btn:active { transform: scale(0.98); }
+
+        .join-success {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .join-success .success-icon {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+            display: block;
+            filter: drop-shadow(0 0 16px rgba(255,107,53,0.8));
+        }
+
+        .join-success h3 {
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--orange-bright);
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            text-shadow: 0 0 12px rgba(255,107,53,0.6);
+        }
+
+        .join-success p {
+            color: var(--text-dim);
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        /* ─── FOOTER ─────────────────────────────────────────────── */
+        .footer {
+            padding: 40px 48px;
+            background: linear-gradient(135deg, #0a0a0a, #1a1410);
+            border-top: 2px solid rgba(255,107,53,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.95rem;
+            color: var(--gold-mid);
+            letter-spacing: 2px;
+            text-shadow: 0 0 12px rgba(255,107,53,0.5);
+        }
+
+        .footer p {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            font-style: italic;
+        }
+
+        /* ─── FADE-IN ANIMATION ──────────────────────────────────── */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+       
+   
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="nav">
+        <div class="nav-logo">🐉 House Chauhan</div>
+        <div class="links">
+            <a href="#hero" class="active">Home</a>
+            <a href="#legacy">Legacy</a>
+            <a href="#legends">Legends</a>
+            <a href="#values">Values</a>
+            <a href="#chronicles">Chronicles</a>
+            <a href="#join">Join</a>
+            <button id="backBtn" onclick="goToPage('dashboard.html')">← Back</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div id="hero" class="main">
+        <div class="hero-scroll-hint">
+            <span>Hear the Dragon's Call</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="ornament-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- LEGACY -->
+    <section id="legacy" class="legacy">
+        <div class="fade-in">
+            <p class="section-sub">Forged in Fire & Dragon's Breath</p>
+            <h2 class="section-heading">The Legacy of House Chauhan</h2>
+        </div>
+
+        <div class="legacy-content fade-in">
+            <p>
+                In an age when kingdoms trembled and fortunes burned to ash, House Chauhan rose like
+                the dragon itself — fierce, unconquerable, ablaze with the fire of destiny. Their name is not
+                whispered in peace; it is roared across battlefields where legends are forged.
+            </p>
+
+            <p>
+                From the deserts of Rajasthan to the heights of glory, the Chauhans have never bowed.
+                Their arrows fly with the precision of gods, their swords sing songs of valor, and their pride
+                burns brighter than a thousand suns. They did not merely rule — they dominated with the
+                fury of a thousand dragons.
+            </p>
+
+            <p>
+                In a world of darkness and defeat, House Chauhan stands unbroken — not as relics of the past,
+                but as eternal flames. The fire of their spirit cannot be extinguished, their legacy eternal,
+                their name forever carved in the bones of history itself.
+            </p>
+
+            <blockquote class="legacy-quote">
+                "Fire Never Dies. Dragons Never Surrender."
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- DIVIDER -->
+    <div class="ornament-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- LEGENDS -->
+    <section id="legends" class="legends">
+        <div class="fade-in">
+            <p class="section-sub">Warriors of Infinite Valor</p>
+            <h2 class="section-heading">Legends of House Chauhan</h2>
+        </div>
+
+        <div class="legends-container">
+
+            <div class="legend-card fade-in">
+                <div class="card-emblem">🏹</div>
+                <h3>Prithviraj Chauhan</h3>
+                <p class="title">The Archer Invincible</p>
+                <p class="desc">
+                    His arrows never missed their mark. Prithviraj was the archer-king whose legend
+                    burned across continents, his valor matched only by his unrelenting pride.
+                </p>
+            </div>
+
+            <div class="legend-card fade-in">
+                <div class="card-emblem">⚔️</div>
+                <h3>Somadev Chauhan</h3>
+                <p class="title">The Dragon's Fury</p>
+                <p class="desc">
+                    A warrior who moved like dragon fire, Somadev's blade was as swift as lightning
+                    and twice as deadly. No enemy ever saw him retreat.
+                </p>
+            </div>
+
+            <div class="legend-card fade-in">
+                <div class="card-emblem">👑</div>
+                <h3>Vishal Chauhan</h3>
+                <p class="title">The Golden Conqueror</p>
+                <p class="desc">
+                    He who built an empire from ashes and fire, Vishal ruled with iron fist and golden
+                    heart. His name meant power to all who heard it.
+                </p>
+            </div>
+
+            <div class="legend-card fade-in">
+                <div class="card-emblem">🔥</div>
+                <h3>Maharaja Dharamvir</h3>
+                <p class="title">The Eternal Flame</p>
+                <p class="desc">
+                    A king whose spirit could not be broken, Dharamvir stood against impossible odds.
+                    His courage burned eternal, lighting the way for generations to come.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DIVIDER -->
+    <div class="ornament-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- VALUES -->
+    <section id="values" class="values">
+        <div class="fade-in">
+            <p class="section-sub">The Code of Fire</p>
+            <h2 class="section-heading">Our Values</h2>
+        </div>
+
+        <div class="values-grid fade-in">
+            <div class="value-item">
+                <span class="value-icon">⚔️</span>
+                <h4>Valor</h4>
+                <p>We charge toward danger where others flee. Fear bows before us.</p>
+            </div>
+            <div class="value-item">
+                <span class="value-icon">💪</span>
+                <h4>Strength</h4>
+                <p>In body, mind, and spirit — we forge ourselves in the fires of trial.</p>
+            </div>
+            <div class="value-item">
+                <span class="value-icon">👑</span>
+                <h4>Pride</h4>
+                <p>Our names are legends. Our deeds echo through eternity. We bow to none.</p>
+            </div>
+            <div class="value-item">
+                <span class="value-icon">🏆</span>
+                <h4>Victory</h4>
+                <p>Not just triumph, but dominance. We do not merely win — we conquer.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIVIDER -->
+    <div class="ornament-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- CHRONICLES -->
+    <section id="chronicles" class="chronicles">
+        <div class="fade-in">
+            <p class="section-sub">Written in Fire and Blood</p>
+            <h2 class="section-heading">Chronicles of Battle</h2>
+        </div>
+
+        <div class="chronicles-timeline">
+
+            <div class="chronicle-entry fade-in">
+                <div class="chronicle-dot"></div>
+                <div class="chronicle-body">
+                    <p class="chronicle-year">Age of Awakening · Year I</p>
+                    <h3>The Dragon's First Roar</h3>
+                    <p>From the sands of Ajmer arose a warrior-king. Prithviraj Chauhan announced his presence to the world with a roar that shook mountains and set kingdoms ablaze with fear and respect.</p>
+                </div>
+            </div>
+
+            <div class="chronicle-entry fade-in">
+                <div class="chronicle-dot"></div>
+                <div class="chronicle-body">
+                    <p class="chronicle-year">Age of Conquest · Year 47</p>
+                    <h3>The Thousand Arrows</h3>
+                    <p>From his bow sang the most legendary arrows ever drawn. Prithviraj's mastery of archery became the stuff of legends — enemies fell before they could draw breath.</p>
+                </div>
+            </div>
+
+            <div class="chronicle-entry fade-in">
+                <div class="chronicle-dot"></div>
+                <div class="chronicle-body">
+                    <p class="chronicle-year">Age of Dominion · Year 112</p>
+                    <h3>Rule of the Dragon-Kings</h3>
+                    <p>House Chauhan reigned supreme. From the throne of Ajmer, their authority rippled across the realm. None dared challenge the dragon, none dared defy the fire.</p>
+                </div>
+            </div>
+
+            <div class="chronicle-entry fade-in">
+                <div class="chronicle-dot"></div>
+                <div class="chronicle-body">
+                    <p class="chronicle-year">Age of Trials · Year 189</p>
+                    <h3>The Last Stand at Tarain</h3>
+                    <p>When the world came against them, the Chauhans stood unbroken. Though the odds were a thousand to one, their pride never wavered. The battle raged like the fury of gods.</p>
+                </div>
+            </div>
+
+            <div class="chronicle-entry fade-in">
+                <div class="chronicle-dot"></div>
+                <div class="chronicle-body">
+                    <p class="chronicle-year">Eternal Age · Now</p>
+                    <h3>The Flame Eternal</h3>
+                    <p>Empires have crumbled. Kingdoms have fallen to dust. Yet House Chauhan burns eternal — not as a memory, but as a living force. The dragon still roars. The fire never dies.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DIVIDER -->
+    <div class="ornament-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line"></div>
+    </div>
+
+    <!-- JOIN -->
+    <section id="join" class="join">
+        <div class="fade-in">
+            <p class="section-sub">Ignite the Fire Within</p>
+            <h2 class="section-heading">Join the Flames</h2>
+            <p style="max-width:520px;margin:0 auto;color:var(--text-dim);font-style:italic;font-size:1.05rem;line-height:1.8;">
+                House Chauhan seeks only the worthy. If fire burns in your heart, if valor courses through your veins — step forward and declare yourself. 
+                Become one with the dragon.
+            </p>
+        </div>
+
+        <div class="join-form fade-in">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" id="fname" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" id="lname" placeholder="Your house name">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="your@email.com">
+            </div>
+
+            <div class="form-group">
+                <label>Your Calling</label>
+                <select id="path">
+                    <option value="" disabled selected>Select your role in the dragon's fire</option>
+                    <option value="warrior">⚔️ Warrior — Blade of the Dragon</option>
+                    <option value="archer">🏹 Archer — Master of Deadly Precision</option>
+                    <option value="strategist">🧠 Strategist — Mind of the Dragon</option>
+                    <option value="guardian">🛡️ Guardian — Protector of the Flame</option>
+                    <option value="commander">👑 Commander — Leader of the Charge</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Your Oath</label>
+                <textarea id="oath" placeholder="Speak your truth — why do you seek to join House Chauhan? What fire burns in your heart?"></textarea>
+            </div>
+
+            <label class="oath-checkbox">
+                <input type="checkbox" id="pledge">
+                <span>I swear upon my <strong>honor</strong> that I will embrace the fire of House Chauhan — <strong>valor</strong> in battle, <strong>strength</strong> in spirit, <strong>pride</strong> eternal, and <strong>victory</strong> absolute.</span>
+            </label>
+
+            <button class="join-btn" onclick="submitJoin()">🔥 Ignite the Oath</button>
+
+            <div class="join-success" id="joinSuccess">
+                <span class="success-icon">🐉</span>
+                <h3>The Dragon Accepts You</h3>
+                <p>"Your name is written in flame. Welcome, warrior. Your journey begins now."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-logo">🐉 House Chauhan</div>
+        <p>"Fire Never Dies. Dragons Never Surrender. We Are Eternal."</p>
+    </footer>
+
+    <script>
+        function goToPage(page) { 
+            window.location.href = page; 
+        }
+
+        // Scroll-based fade-in
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id], div[id]');
+        const navLinks = document.querySelectorAll('.links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                if (window.scrollY >= section.offsetTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        function submitJoin(){
+            const fname = document.getElementById("fname").value.trim();
+            const lname = document.getElementById("lname").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const path = document.getElementById("path").value;
+            const oath = document.getElementById("oath").value.trim();
+            const pledge = document.getElementById("pledge").checked;
+
+            // ❌ VALIDATION
+            if(fname === "" || lname === "" || email === "" || path === "" || oath === ""){
+                alert("All fields must be filled!");
+                return;
+            }
+
+            // Email validation
+            if(!email.includes("@") || !email.includes(".")){
+                alert("Enter a valid email!");
+                return;
+            }
+
+            if(!pledge){
+                alert("You must swear the oath!");
+                return;
+            }
+
+            // ✅ SUCCESS
+            const form = document.querySelector(".join-form");
+            const success = document.getElementById("joinSuccess");
+
+            form.style.display = "none";
+            success.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>

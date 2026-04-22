@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap');
+
+body{
+    background-image: url(assets/supportBg.png);
+}
+
+.main{
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin:auto
+}
+
+#bg-img{            
+    width: 100%;
+    /* height:auto; */
+    display:block;
+}
+
+#enter-btn{
+    position:absolute;
+    top:52%;
+    left:42.5%;
+   
+    font-family: 'Cinzel', serif;
+    border:transparent;
+    background-color: transparent;
+    color: #c09435;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: bold;
+   
+}
+#enter-btn:active{
+    transform:  scale(0.9);
+
+    box-shadow: 
+        inset 0 4px 8px rgba(0,0,0,0.6),
+        0 2px 5px rgba(0,0,0,0.5);
+
+    filter: brightness(0.9);
+}
+#enter-btn:hover{
+    filter: brightness(1.2);
+    text-shadow: 0 0 10px #f5d27a;
+}
+
+.heading{
+    position: absolute;
+    bottom: 20%;
+    left:25%;
+    color:white;
+    text-align: center;
+    
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.hh{
+    color: #d8910b;
+    font-weight: bold;
+    
+}
+
+.para{
+    color: #e6c27a;
+}
+
+#sHeading {
+    position:absolute;
+    color: #c28222;
+    width:300px;
+    text-align: center;
+    bottom: 12%;
+    left:10%;
+    font-family: 'Cinzel', serif;
+    font-weight: lighter;
+}
+#signUpForm{
+    position:absolute;
+    left:50%;
+    top:35%;
+    width:450px;
+    color: #e6c27a;
+}
+
+label{
+    display: block;
+    color: #e6c27a;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    margin-top: 10px;
+}
+#signUpForm input[type="email"],
+#signUpForm input[type="password"],
+#signUpForm input[type="text"]
+{
+    width: 100%;
+    padding: 10px 20px;
+    background: transparent;
+    outline: none;
+    border: none;
+    border: 1.5px solid #c89b3c;
+    color: #e6c27a;
+    box-shadow: 0 0 6px rgba(200, 155, 60, 0.4);
+    transition: all 0.25s ease;
+}
+#signUpForm input:focus{
+    border: 1.5px solid #f5d27a;
+
+    box-shadow:
+        0 0 5px #f5d27a,
+        0 0 10px rgba(255, 179, 71, 0.5);
+
+    transform: scale(1.02);
+}
+#signUpForm input::placeholder{
+    color: #d8910b;
+}
+
+#joinRealm{
+    position: absolute;
+    right: 20%;
+    bottom: 14%;
+
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1.4rem;
+    font-family: 'Cinzel', serif;
+    color: #c28222;
+    font-weight: bolder;
+    cursor: pointer;
+    transition: all 50ms;
+
+}
+
+
+#joinRealm:active{
+    transform:  scale(0.9);
+
+    box-shadow: 
+        inset 0 4px 8px rgba(0,0,0,0.6),
+        0 2px 5px rgba(0,0,0,0.5);
+
+    filter: brightness(0.9);
+}
+
+#signLogin{
+    
+    position: absolute;
+    width: 400px;
+    
+    right:15%;
+    top:23%;
+    text-align:center;
+}
+#signLogin button{
+    font-family: 'Cinzel', serif;
+    padding:10px 15px;
+    background: transparent;
+    color: #c28222;
+    outline: none;
+    border:none;
+    font-size: 1.2rem;
+    font-weight: bold;
+     border: 1.5px solid #c89b3c;   
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-left:50px;
+}
+
+#signLogin button:hover{
+
+    transform: scale(1.05);
+}
+#signLogin button:active{
+    transform: scale(0.9);
+    filter: brightness(0.9);
+}
+
+#signLogin button.active {
+    box-shadow: 
+        0 0 10px #c89b3c,
+        0 0 20px rgba(200, 155, 60, 0.7);
+    background-color: rgba(200, 155, 60, 0.1);
+    transform: scale(1.08);
+}

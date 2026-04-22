@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .tangerine-regular {
+        font-family: "Tangerine", cursive;
+        font-weight: 400;
+        font-style: normal;
+        }
+
+        .tangerine-bold {
+        font-family: "Tangerine", cursive;
+        font-weight: 700;
+        font-style: normal;
+        }
+
+        #oath{
+           font-family: "Tangerine", cursive;
+            font-style: italic;
+            font-size: 2rem;
+            color: #E6D3A3;
+            letter-spacing: 2px;
+            font:bold;
+
+            text-shadow: 
+                0 0 2px rgba(197, 164, 109, 0.4),
+                0 0 6px rgba(197, 164, 109, 0.2);
+
+            letter-spacing: 1px;
+            margin-top: 30px;
+        }
+
+        .accept label{
+            display:flex;
+            gap:12px;
+        }
+        .accept input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            padding: 0;    
+            margin: 0;
+            background-color: #e6c27a;
+            margin-top: 15px;
+        }
+        
+        .accept label h2{
+            font-size: 1rem;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="main">
+        <img src="assets/SignUp.png" alt="loginPage" id="bg-img">
+        <div id="sHeading"><h2>Built on trust. Ruled by loyalty..</h2></div>
+        <div id="signLogin">
+            <button onclick="goToPage('signUp.html')" id="btn1">Sign Up</button>
+            <button onclick="goToPage('login.html')" id="btn2">Login</button>
+        </div>
+
+        <div id="signUpForm">
+            
+            <form id="loginForm" action="" autocomplete="off">
+            
+                <div>
+                    <label for="userName">UserName:</label>
+                    <input type="email" id="userName" name="userName" placeholder="Email" required>
+                </div>
+
+                <div>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" placeholder="Password" required>
+                </div>
+
+            </form>
+
+            <h2 id="oath">“By the Old Gods and the New! <br>
+                I pledge loyalty to my House and the Realm.”</h2>
+
+            <div class="accept">
+                <label>
+                    <input type="checkbox" id="oathCheck">
+                    <h2>I accept the oath.</h2>
+                </label>
+            </div>
+        </div>
+
+        <button onclick="clickHandler()" id="joinRealm">Enter The Realm</button>
+    </div>
+
+    <script>
+        function goToPage(page){
+            window.location.href = page;
+        }
+
+        const currentPage = window.location.pathname.split("/").pop();
+
+        const signUpBtn = document.getElementById("btn1");
+        const loginBtn = document.getElementById("btn2");
+
+        if(currentPage=="signUp.html"){
+            signUpBtn.classList.add("active");
+        }
+        else if(currentPage == "login.html"){
+            loginBtn.classList.add("active");
+        }
+
+        signUpBtn.addEventListener("click", () => {
+            window.location.href = "signUp.html";
+        });
+
+        loginBtn.addEventListener("click", () => {
+            window.location.href = "login.html";
+        });
+
+        function clickHandler(){
+            const email = document.getElementById("userName").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const oath = document.getElementById("oathCheck").checked;
+
+            if(email === "" || password === ""){
+                alert("Please fill all fields!");
+                return;
+            }
+
+            if(!oath){
+                alert("You must accept the oath!");
+                return;
+            }
+
+            window.location.href = "dashboard.html";
+        }
+    </script>
+</body>
+</html>
